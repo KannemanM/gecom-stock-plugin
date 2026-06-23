@@ -2,7 +2,7 @@
 /**
  * Plugin Name: GECOM Stock Plugin
  * Description: Consulta stock desde GECOM y permite gestionar credenciales de API.
- * Version: 1.3
+ * Version: 1.6.5
  * Author: Martin Kanneman
  */
 
@@ -14,3 +14,13 @@ require_once plugin_dir_path(__FILE__) . 'gecom-credentials.php';
 
 // Cargar archivo de funciones de stock
 require_once plugin_dir_path(__FILE__) . 'gecom-stock.php';
+
+// Cargar archivo de verificación de stock
+require_once plugin_dir_path(__FILE__) . 'gecom-stock-verify.php';
+
+function gecom_check_woocommerce() {
+    if (!class_exists('WooCommerce')) {
+        echo '<div class="notice notice-warning"><p>GECOM Stock Plugin requiere WooCommerce activo.</p></div>';
+    }
+}
+add_action('admin_notices', 'gecom_check_woocommerce');
