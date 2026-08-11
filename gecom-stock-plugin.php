@@ -2,7 +2,7 @@
 /**
  * Plugin Name: GECOM Stock Plugin
  * Description: Consulta stock desde GECOM y permite gestionar credenciales de API.
- * Version: 1.6.5
+ * Version: 1.7.1
  * Author: Martin Kanneman
  */
 

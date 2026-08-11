@@ -53,6 +53,10 @@ function gecom_register_settings() {
         'sanitize_callback' => 'gecom_sanitize_visible_roles',
         'default' => array()
     ));
+    register_setting('gecom_credentials_group', 'gecom_hide_cart_button', array(
+        'sanitize_callback' => 'absint',
+        'default' => 0
+    ));
 }
 add_action('admin_init', 'gecom_register_settings');
 
@@ -104,6 +108,20 @@ function gecom_credentials_page() {
             </table>
 
             <hr>
+            <h2>Carrito</h2>
+            <table class="form-table">
+                <tr valign="top">
+                    <th scope="row">Ocultar añadir al carrito</th>
+                    <td>
+                        <label>
+                            <input type="checkbox" name="gecom_hide_cart_button" value="1" <?php checked(get_option('gecom_hide_cart_button', 0)); ?> />
+                            Ocultar botón "Añadir al carrito" y campo de cantidad en productos con variaciones
+                        </label>
+                    </td>
+                </tr>
+            </table>
+
+            <hr>
             <h2>Visibilidad del stock</h2>
             <p>Seleccioná qué roles pueden ver la información de stock en el sitio.</p>
             <table class="form-table">
@@ -127,7 +145,7 @@ function gecom_credentials_page() {
                 </tr>
             </table>
 
-            <?php submit_button('Guardar credenciales'); ?>
+            <?php submit_button('Guardar cambios'); ?>
         </form>
     </div>
     <?php
